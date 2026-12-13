@@ -1,102 +1,33 @@
-# **VRChat VRtoDesktop or DestoptoVR tool**
+# VR/Desktop Switcher by Zam
 
-Seamlessly switch between **Desktop** and **VR** in VRChat **without losing your spot** in an instance — even when the instance has a **large queue**.
+A native Windows tool that looks up your current VRChat instance and launches VRChat in Desktop or VR mode with that instance as the destination. VRChat handles admission and queue placement.
 
----
+## Use the Windows build
 
-## ✨ Features
+1. Run VRDesktopSwapper.exe on Windows 10 or 11.
+2. Sign in only if you need account lookup. The app can detect a confirmed instance from one running local VRChat client without a login.
+3. If the launcher path is empty or incorrect, choose Browse and select launch.exe from your VRChat installation.
+4. In your current VRChat client, enter the instance you want to return to. Select Get Current Instance and verify the displayed location. The app checks the running client first and uses your signed-in account as a fallback.
+5. For Desktop mode, select Launch in Desktop mode. For VR mode, clear that checkbox and start SteamVR if needed.
+6. Select Launch VRChat. Confirm that the new client has joined before closing the original client.
 
-* 🔁 Instantly swap between **Desktop ↔ VR** modes
-* 🧍‍♂️ **Keep your position** in the instance queue
-* 🚀 Fast, lightweight, and easy to use
-* 🛠️ Built for reliability in high‑traffic instances
+Windows Credential Manager stores the session. Use Forget session to remove the locally saved sign-in. If you used the Python version, sign in again and reselect your launcher path. The native app does not read the old plaintext session file.
 
----
+## Build from source
 
-## 📦 Download
+Install Visual Studio 2022 or later with Desktop development with C++, a Windows 10 or 11 SDK, and CMake. Run these commands from the source folder in a Visual Studio developer terminal.
 
-> GitHub has a **25 MB file size limit**, so the compiled executable can’t be uploaded directly here.
+~~~powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+~~~
 
-### Option 1 — Download Prebuilt EXE (Recommended)
+The executable is at build/Release/VRDesktopSwapper.exe. It uses Windows libraries and runs without Python or Qt. The original Python implementation remains in Desktoptovr.py for reference.
 
-👉 [**Download from Google Drive**](https://drive.google.com/file/d/1VH6s_yvkAf0hTpjW5_7mphsrDc4WNUQL/view?usp=sharing)
+## References
 
-### Option 2 — Compile It Yourself
+- [VRChat launch options](https://docs.vrchat.com/docs/launch-options)
+- [VRChat community API documentation](https://vrchat.community/reference/get-current-user)
 
-You can compile the project locally using **Auto-Py-to-Exe**.
-
-#### 1️⃣ Python Version
-
-This project was developed and tested using **Python 3.14**.
-
-> ⚠️ If you use a different Python version, behavior is not guaranteed.
-
-#### 2️⃣ Install Python Requirements
-
-First, install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-**requirements.txt**
-
-```txt
-requests>=2.31.0
-PySide6>=6.6.0
-```
-
-#### 2️⃣ Install Auto-Py-to-Exe
-
-```bash
-pip install auto-py-to-exe
-```
-
-#### 3️⃣ Build the Executable
-
-```bash
-auto-py-to-exe
-```
-
-Then:
-
-1. Select the main Python file
-2. Choose **One File** mode
-3. (Optional) Enable **Window Based (Hide Console)**
-4. Click **Convert**
-
----
-
-## ▶️ How to Use
-
-1. 🔐 Log in to your **VRChat account**
-2. 📂 Set the location of your **`launch.exe`** for VRChat
-3. 📍 Make sure the app shows the **correct instance** you’re trying to join
-4. 🖥️ If switching to **Desktop mode**, check the **Desktop** checkbox
-5. 🥽 If switching to **VR mode**, **launch SteamVR first**
-6. 🚀 Launch VRChat from the tool
-7. ⏳ Wait until the first VRChat client displays the message that you **can’t have two people in the same room**
-8. 💰 Profit 😎
-
----
-
-## 🖥️ Requirements
-
-* Windows
-* Python (only needed if compiling yourself)
-* VRChat
-
----
-
-## ⚠️ Notes
-
-* This tool does **not** bypass VRChat systems — it simply helps you switch modes while preserving your instance state.
-* Use responsibly and at your own risk.
-
----
-
-## ❤️ Credits
-
-Created by **Zam**
-
-If you find this useful, feel free to ⭐ the repo!
+Created by Zam.
